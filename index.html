@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartenz Technology - Advancing Indonesia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cartenz: {
+                            main: '#00509D',       /* Royal Blue - Primary Brand Color */
+                            dark: '#00296B',       /* Deep Blue - For Footer/Dark Sections */
+                            light: '#F0F9FF',      /* Very Light Blue - Section Backgrounds */
+                            accent: '#00C4CC',     /* Cyan/Turquoise - Highlights (Replacing Gold) */
+                            text: '#334155',       /* Slate 700 - Body Text */
+                            heading: '#0F172A',    /* Slate 900 - Headings */
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right, rgba(0, 80, 157, 0.9), rgba(0, 196, 204, 0.8)), url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2070&auto=format&fit=crop')",
+                        'tech-pattern': "url('https://www.transparenttextures.com/patterns/cubes.png')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Nav Text Colors Override */
+        .glass-nav .nav-link {
+            color: #0F172A !important; /* Dark text on white nav */
+        }
+        .glass-nav .nav-link:hover {
+            color: #00509D !important; /* Blue hover */
+        }
+        .glass-nav .logo-text {
+            color: #00509D !important;
+        }
+        
+        /* Transparent Nav (Hero) */
+        .transparent-nav .nav-link {
+            color: #FFFFFF;
+        }
+        .transparent-nav .nav-link:hover {
+            color: #00C4CC;
+        }
+
+        .text-gradient-blue {
+            background: linear-gradient(to right, #00C4CC, #FFFFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-dark-blue {
+            background: linear-gradient(to right, #00509D, #00C4CC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(0, 80, 157, 0.15);
+            border-color: #00C4CC;
+        }
+
+        /* Form Specific Styles */
+        .form-select, .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.375rem;
+            background-color: #F8FAFC;
+            color: #1F2937;
+            transition: all 0.2s;
+        }
+
+        .form-select:focus, .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #00509D;
+            ring: 2px solid rgba(0, 80, 157, 0.2);
+            background-color: #FFFFFF;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hidden-page {
+            display: none;
+        }
+        
+        .fade-in-page {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-white text-cartenz-text font-sans overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4 transparent-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-12">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-8 h-8 bg-white text-cartenz-main rounded-md flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-cube text-lg"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-white logo-text">CARTENZ</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('home')" class="nav-link font-medium text-sm transition-colors">Beranda</button>
+                    <button onclick="navigateTo('about')" class="nav-link font-medium text-sm transition-colors">Tentang Kami</button>
+                    <button onclick="navigateTo('product')" class="nav-link font-medium text-sm transition-colors">Produk</button>
+                    <button onclick="navigateTo('investor')" class="nav-link font-medium text-sm transition-colors">Hubungan Investor</button>
+                    <button onclick="navigateTo('contact')" class="px-5 py-2 bg-white text-cartenz-main border border-white rounded-full hover:bg-cartenz-accent hover:text-white hover:border-cartenz-accent transition-all text-sm font-bold shadow-md">
+                        Hubungi Kami
+                    </button>
+                    <div class="flex items-center text-sm gap-1 nav-link border-l border-white/30 pl-4">
+                        <span class="font-bold">ID</span>
+                        <span>|</span>
+                        <span class="opacity-70 hover:opacity-100 cursor-pointer">EN</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-cartenz-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full border-b border-gray-100 shadow-xl text-cartenz-main">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="navigateTo('home')" class="block w-full text-left px-3 py-2 font-bold hover:bg-blue-50 rounded-md">Beranda</button>
+                <button onclick="navigateTo('about')" class="block w-full text-left px-3 py-2 hover:bg-blue-50 rounded-md">Tentang Kami</button>
+                <button onclick="navigateTo('product')" class="block w-full text-left px-3 py-2 hover:bg-blue-50 rounded-md">Produk</button>
+                <button onclick="navigateTo('investor')" class="block w-full text-left px-3 py-2 hover:bg-blue-50 rounded-md">Hubungan Investor</button>
+                <button onclick="navigateTo('contact')" class="block w-full text-left px-3 py-2 text-cartenz-main font-bold">Hubungi Kami</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+        
+        <!-- ==================== PAGE: HOME ==================== -->
+        <div id="page-home" class="fade-in-page">
+            <!-- Hero Section -->
+            <header class="relative h-screen min-h-[600px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+                <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent"></div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 pt-20">
+                    <div class="inline-block mb-4 px-4 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-sm font-semibold tracking-wider animate-fade-in-up shadow-sm">
+                        GOVTECH PIONEER
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 leading-tight reveal drop-shadow-md">
+                        ADVANCING <br>
+                        <span class="text-gradient-blue">INDONESIA</span>
+                    </h1>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-blue-50 leading-relaxed reveal drop-shadow-sm">
+                        Mendorong Pertumbuhan Ekonomi Daerah Indonesia melalui kemitraan dengan Pemerintah Daerah untuk meningkatkan Pendapatan, Produktivitas, dan Pelayanan Publik.
+                    </p>
+                    <div class="mt-10 flex justify-center gap-4 reveal">
+                        <button onclick="navigateTo('about')" class="px-8 py-4 bg-white text-cartenz-main font-bold rounded-lg hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl">
+                            Pelajari Lebih Lanjut
+                        </button>
+                        <button onclick="navigateTo('product')" class="px-8 py-4 bg-transparent border border-white text-white font-bold rounded-lg hover:bg-white/10 transition-all">
+                            Produk Kami
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="py-20 bg-cartenz-main relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit.png')]"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Cartenz Dalam Angka</h2>
+                        <div class="w-20 h-1 bg-cartenz-accent mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-center">
+                        <!-- Stat Item Loop -->
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-box-open"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">50+</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">Solusi Produk</p>
+                        </div>
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-building-columns"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">500+</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">Proyek Pemda</p>
+                        </div>
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-handshake"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">50+</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">IT Partner</p>
+                        </div>
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-users"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">175+</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">Klien</p>
+                        </div>
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">300rb</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">Pengguna Public</p>
+                        </div>
+                        <div class="p-4 group reveal">
+                            <div class="text-cartenz-accent text-3xl mb-2 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-star"></i></div>
+                            <h3 class="text-3xl font-bold text-white mb-1">4.5</h3>
+                            <p class="text-sm text-blue-200 uppercase tracking-wide">Kepuasan</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Stories -->
+            <section class="py-24 bg-cartenz-light">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-cartenz-heading mb-2">Kisah Sukses Kami</h2>
+                            <p class="text-cartenz-text">Transformasi digital nyata di berbagai daerah Indonesia</p>
+                        </div>
+                        <button class="hidden md:flex items-center text-cartenz-main font-bold hover:text-cartenz-accent transition-colors mt-4 md:mt-0">
+                            Lihat Semua Kisah <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Story 1 -->
+                        <article class="bg-white border border-blue-100 rounded-xl overflow-hidden card-hover flex flex-col h-full reveal shadow-sm hover:shadow-lg">
+                            <div class="h-48 bg-gray-200 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1571059316091-90eb1a9f061e?q=80&w=1000&auto=format&fit=crop" alt="Buleleng" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                                <div class="absolute bottom-0 left-0 bg-cartenz-main text-white text-xs font-bold px-3 py-1">BPKPD BULELENG</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-bold text-cartenz-heading mb-3">Inovasi Perpajakan Daerah</h3>
+                                <p class="text-cartenz-text text-sm mb-4 flex-1 leading-relaxed">Sukses menjadi percontohan nasional dalam digitalisasi perpajakan daerah.</p>
+                                <a href="#" class="text-cartenz-main text-sm font-semibold hover:underline mt-auto">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+
+                        <!-- Story 2 -->
+                        <article class="bg-white border border-blue-100 rounded-xl overflow-hidden card-hover flex flex-col h-full reveal shadow-sm hover:shadow-lg">
+                            <div class="h-48 bg-gray-200 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1000&auto=format&fit=crop" alt="Tangerang" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                                <div class="absolute bottom-0 left-0 bg-cartenz-main text-white text-xs font-bold px-3 py-1">KABUPATEN TANGERANG</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-bold text-cartenz-heading mb-3">Digitalisasi ETPD</h3>
+                                <p class="text-cartenz-text text-sm mb-4 flex-1 leading-relaxed">Meraih penghargaan Kabupaten Terbaik III di Jawa-Bali dengan indeks Elektronifikasi 99,8%.</p>
+                                <a href="#" class="text-cartenz-main text-sm font-semibold hover:underline mt-auto">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+
+                        <!-- Story 3 -->
+                        <article class="bg-white border border-blue-100 rounded-xl overflow-hidden card-hover flex flex-col h-full reveal shadow-sm hover:shadow-lg">
+                            <div class="h-48 bg-gray-200 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop" alt="Badung" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                                <div class="absolute bottom-0 left-0 bg-cartenz-main text-white text-xs font-bold px-3 py-1">BAPENDA BADUNG</div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-bold text-cartenz-heading mb-3">Optimalisasi Pajak Wisata</h3>
+                                <p class="text-cartenz-text text-sm mb-4 flex-1 leading-relaxed">Optimalisasi pendapatan daerah dengan sistem digitalisasi pengawasan dan pembayaran elektronik.</p>
+                                <a href="#" class="text-cartenz-main text-sm font-semibold hover:underline mt-auto">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE: ABOUT (TENTANG KAMI) ==================== -->
+        <div id="page-about" class="hidden-page fade-in-page pt-24 bg-white min-h-screen">
+             <!-- Background Texture -->
+            <div class="fixed inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] pointer-events-none"></div>
+            
+            <div class="max-w-6xl mx-auto px-4 py-12 relative z-10">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-5xl font-bold text-cartenz-main mb-4">Tentang Cartenz</h1>
+                    <div class="w-24 h-1.5 bg-cartenz-accent mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Description Box -->
+                <div class="flex justify-center mb-20 reveal">
+                    <div class="bg-cartenz-main text-white p-8 md:p-12 rounded-[2.5rem] max-w-4xl text-center shadow-2xl shadow-blue-900/20">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Kami Cartenz,</h2>
+                        <p class="leading-relaxed text-base font-light opacity-90">
+                            Cartenz adalah Perusahaan Teknologi Nasional yang membantu Pimpinan Daerah membangun Pemerintahan yang mampu mencapai tujuan untuk melayani masyarakat secara optimal melalui seluruh instrumen pemerintahan baik itu APBD, SDM, maupun sistem pendukung dengan cara mencapai tujuan tersebut dengan biaya, waktu, dan sumber daya yang efisien.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PRESISI Section -->
+                <div class="text-center mb-20 reveal">
+                    <div class="relative inline-block mb-12">
+                        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-widest text-cartenz-heading relative z-10">PRESISI</h2>
+                        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-widest text-blue-200 absolute top-1 left-1 z-0 blur-[1px] opacity-60">PRESISI</h2>
+                        <div class="h-2 w-32 bg-cartenz-accent mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                        <!-- Changed Olive to Blue/Cyan -->
+                        <div class="bg-gradient-to-br from-cartenz-main to-blue-600 text-white py-6 px-4 rounded-xl shadow-lg font-bold text-lg uppercase tracking-wider hover:-translate-y-2 transition-transform duration-300 border border-blue-400">Profesional</div>
+                        <div class="bg-gradient-to-br from-cartenz-main to-blue-600 text-white py-6 px-4 rounded-xl shadow-lg font-bold text-lg uppercase tracking-wider hover:-translate-y-2 transition-transform duration-300 border border-blue-400">Efisien</div>
+                        <div class="bg-gradient-to-br from-cartenz-main to-blue-600 text-white py-6 px-4 rounded-xl shadow-lg font-bold text-lg uppercase tracking-wider hover:-translate-y-2 transition-transform duration-300 border border-blue-400">Sigap</div>
+                        <div class="bg-gradient-to-br from-cartenz-main to-blue-600 text-white py-6 px-4 rounded-xl shadow-lg font-bold text-lg uppercase tracking-wider hover:-translate-y-2 transition-transform duration-300 border border-blue-400">Sinergis</div>
+                    </div>
+                </div>
+
+                <!-- Vision Box -->
+                <div class="flex justify-center reveal mb-12">
+                    <div class="bg-cartenz-main text-white w-full max-w-5xl p-12 rounded-[2rem] shadow-2xl text-center relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold uppercase mb-4 tracking-widest text-cartenz-accent">VISI KAMI</h3>
+                            <p class="text-2xl md:text-3xl font-medium leading-relaxed">"Menjadi perusahaan layanan teknologi paling berfokus pada pelanggan di Asia Tenggara"</p>
+                        </div>
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE: PRODUCTS ==================== -->
+        <div id="page-product" class="hidden-page fade-in-page pt-24 pb-16 bg-white min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-3xl md:text-5xl font-bold text-cartenz-main mb-4">Ekosistem Produk Digital</h1>
+                    <p class="text-gray-500 max-w-2xl mx-auto">Solusi komprehensif untuk tata kelola pemerintahan yang modern dan transparan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <!-- Product 1 -->
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 hover:border-cartenz-main hover:shadow-lg transition-all group">
+                        <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-cartenz-main text-3xl mb-6 group-hover:bg-cartenz-main group-hover:text-white transition-colors shadow-sm">
+                             <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cartenz-heading mb-3">Electronic Fiscal Device (EFD)</h3>
+                        <p class="text-cartenz-text leading-relaxed mb-6">
+                            Sistem pemantauan pajak daerah secara real-time yang terintegrasi dengan alat perekam transaksi usaha.
+                        </p>
+                        <a href="#" class="text-cartenz-main font-bold hover:text-cartenz-accent">Pelajari Selengkapnya &rarr;</a>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 hover:border-cartenz-main hover:shadow-lg transition-all group">
+                        <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-cartenz-main text-3xl mb-6 group-hover:bg-cartenz-main group-hover:text-white transition-colors shadow-sm">
+                             <i class="fa-solid fa-city"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cartenz-heading mb-3">Citigov</h3>
+                        <p class="text-cartenz-text leading-relaxed mb-6">
+                            Super app pemerintahan untuk layanan publik terpadu. Memudahkan masyarakat mengakses layanan dalam satu genggaman.
+                        </p>
+                        <a href="#" class="text-cartenz-main font-bold hover:text-cartenz-accent">Pelajari Selengkapnya &rarr;</a>
+                    </div>
+
+                     <!-- Product 3 -->
+                     <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 hover:border-cartenz-main hover:shadow-lg transition-all group">
+                        <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-cartenz-main text-3xl mb-6 group-hover:bg-cartenz-main group-hover:text-white transition-colors shadow-sm">
+                             <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cartenz-heading mb-3">Smartgov</h3>
+                        <p class="text-cartenz-text leading-relaxed mb-6">
+                            Sistem manajemen sumber daya internal pemerintahan (ERP) yang mencakup perencanaan anggaran dan kinerja SDM.
+                        </p>
+                        <a href="#" class="text-cartenz-main font-bold hover:text-cartenz-accent">Pelajari Selengkapnya &rarr;</a>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 hover:border-cartenz-main hover:shadow-lg transition-all group">
+                        <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-cartenz-main text-3xl mb-6 group-hover:bg-cartenz-main group-hover:text-white transition-colors shadow-sm">
+                             <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cartenz-heading mb-3">Jasa Konsultan</h3>
+                        <p class="text-cartenz-text leading-relaxed mb-6">
+                            Pendampingan ahli dalam penyusunan roadmap digitalisasi daerah, regulasi teknologi, dan strategi peningkatan PAD.
+                        </p>
+                        <a href="#" class="text-cartenz-main font-bold hover:text-cartenz-accent">Pelajari Selengkapnya &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE: INVESTOR ==================== -->
+        <div id="page-investor" class="hidden-page fade-in-page pt-24 pb-16 bg-cartenz-light min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-5xl font-bold text-cartenz-main mb-4">Hubungan Investor</h1>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Informasi kinerja keuangan dan tata kelola perusahaan.</p>
+                </div>
+
+                <!-- Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-cartenz-main">
+                        <p class="text-gray-500 text-sm mb-1">Pendapatan Tahunan</p>
+                        <h3 class="text-2xl font-bold text-cartenz-heading">Tumbuh 25% YoY</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-cartenz-main">
+                        <p class="text-gray-500 text-sm mb-1">Total Aset Kelolaan</p>
+                        <h3 class="text-2xl font-bold text-cartenz-heading">Rp 500 Miliar+</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-cartenz-main">
+                        <p class="text-gray-500 text-sm mb-1">Mitra Pemerintah</p>
+                        <h3 class="text-2xl font-bold text-cartenz-heading">50+ Kab/Kota</h3>
+                    </div>
+                </div>
+
+                <!-- Documents List -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-cartenz-main px-6 py-4 border-b border-blue-800">
+                        <h3 class="text-white font-bold">Laporan Terbaru</h3>
+                    </div>
+                    <div class="divide-y divide-gray-100">
+                        <div class="p-6 hover:bg-blue-50 transition-colors flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-blue-100 text-cartenz-main w-10 h-10 rounded flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-cartenz-heading">Laporan Tahunan 2024</h4>
+                                    <p class="text-sm text-gray-500">Dirilis 15 Januari 2025</p>
+                                </div>
+                            </div>
+                            <button class="text-cartenz-main font-semibold hover:underline">Unduh</button>
+                        </div>
+                        <!-- More docs... -->
+                        <div class="p-6 hover:bg-blue-50 transition-colors flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-blue-100 text-cartenz-main w-10 h-10 rounded flex items-center justify-center"><i class="fa-solid fa-file-pdf"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-cartenz-heading">Laporan Keuangan Q4 2024</h4>
+                                    <p class="text-sm text-gray-500">Dirilis 10 Januari 2025</p>
+                                </div>
+                            </div>
+                            <button class="text-cartenz-main font-semibold hover:underline">Unduh</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE: CONTACT ==================== -->
+        <div id="page-contact" class="hidden-page fade-in-page pt-24 pb-20 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <h1 class="text-3xl font-bold text-cartenz-main mb-2">Hubungi Kami</h1>
+                    <h2 class="text-xl text-gray-600 font-medium">Kami senang untuk mengenal Anda! Jangan ragu untuk menghubungi kami.</h2>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-8 reveal">
+                    <form class="space-y-6">
+                         <!-- Form fields reused -->
+                        <div>
+                            <label for="type" class="form-label">Tipe</label>
+                            <div class="relative">
+                                <select id="type" name="type" class="form-select appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Hubungan Investor</option>
+                                    <option value="general">Pertanyaan Umum</option>
+                                    <option value="support">Dukungan Pelanggan</option>
+                                    <option value="investor">Hubungan Investor</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="product" class="form-label">Produk</label>
+                            <div class="relative">
+                                <select id="product" name="product" class="form-select appearance-none cursor-pointer">
+                                    <option value="" disabled selected>SmartGov</option>
+                                    <option value="smartgov">SmartGov</option>
+                                    <option value="citigov">CitiGov</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="name" class="form-label">Nama</label>
+                            <input type="text" id="name" name="name" placeholder="Mohon Masukkan Nama" class="form-input placeholder-gray-400">
+                        </div>
+
+                        <div>
+                            <label class="form-label mb-3">Apakah Anda seorang pegawai pemerintah?</label>
+                            <div class="flex space-x-6">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="is_gov" value="yes" class="w-4 h-4 text-cartenz-main border-gray-300 focus:ring-cartenz-main" onchange="toggleAgency(true)">
+                                    <span class="ml-2 text-gray-700">Ya</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="is_gov" value="no" class="w-4 h-4 text-cartenz-main border-gray-300 focus:ring-cartenz-main" onchange="toggleAgency(false)" checked>
+                                    <span class="ml-2 text-gray-700">Tidak</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="agency-container" class="hidden transition-all duration-300">
+                            <label for="agency" class="form-label">Jika ya, lembaga pemerintah mana yang Anda bekerja?</label>
+                            <input type="text" id="agency" name="agency" placeholder="Nama Lembaga Pemerintah" class="form-input placeholder-gray-400">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="form-label">Nomor HP</label>
+                                <input type="tel" id="phone" name="phone" placeholder="08xxx" class="form-input placeholder-gray-400">
+                            </div>
+                            <div>
+                                <label for="email" class="form-label">email</label>
+                                <input type="email" id="email" name="email" placeholder="johndoe@domain.com" class="form-input placeholder-gray-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="form-label">Pesan/Pertanyaan</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tulis Rincian pesan / pertanyaan" class="form-textarea placeholder-gray-400 resize-y"></textarea>
+                        </div>
+
+                        <div class="flex justify-center pt-4">
+                            <button type="button" class="bg-cartenz-main text-white font-bold py-3 px-12 rounded-full hover:bg-blue-700 transition-colors shadow-md transform hover:scale-105 duration-200">
+                                Kirim Pesan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer (Visible on all pages) - NOW BLUE -->
+    <footer class="bg-cartenz-dark pt-16 pb-8 border-t border-blue-900 text-sm mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-6 h-6 bg-white text-cartenz-main rounded flex items-center justify-center"><i class="fa-solid fa-cube text-xs"></i></div>
+                        <span class="font-bold text-xl tracking-tight text-white">CARTENZ</span>
+                    </div>
+                    <p class="text-blue-200 mb-6 leading-relaxed">Millennium Centennial Center, Lantai 51<br>Jl. Jenderal Sudirman No.Kav. 25<br>Jakarta Selatan, 12920</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-blue-300 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-blue-300 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Perusahaan</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateTo('about')" class="text-blue-300 hover:text-white transition-colors text-left">Tentang Kami</button></li>
+                        <li><a href="#" class="text-blue-300 hover:text-white transition-colors">Karir</a></li>
+                        <li><button onclick="navigateTo('investor')" class="text-blue-300 hover:text-white transition-colors text-left">Hubungan Investor</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Produk</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateTo('product')" class="text-blue-300 hover:text-white transition-colors text-left">Semua Produk</button></li>
+                        <li><a href="#" class="text-blue-300 hover:text-white transition-colors">EFD</a></li>
+                        <li><a href="#" class="text-blue-300 hover:text-white transition-colors">Citigov</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Anda" class="bg-blue-900/50 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-1 focus:ring-cartenz-accent w-full text-sm border border-blue-800">
+                        <button class="bg-white text-cartenz-main px-4 py-2 rounded-r-md font-bold hover:bg-cartenz-accent hover:text-white transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-blue-300 text-center md:text-left">© 2025 Cartenz Technology.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const pages = ['home', 'about', 'product', 'investor', 'contact'];
+        const navbar = document.getElementById('navbar');
+        
+        function navigateTo(pageId) {
+            // 1. Hide all pages
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).classList.add('hidden-page');
+            });
+
+            // 2. Show selected page
+            document.getElementById(`page-${pageId}`).classList.remove('hidden-page');
+
+            // 3. Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 4. Update Navbar Logic
+            if (pageId === 'home') {
+                // Hero page: start transparent, glass on scroll
+                navbar.classList.add('transparent-nav');
+                navbar.classList.remove('glass-nav');
+                
+                window.onscroll = function() {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('glass-nav', 'py-2');
+                        navbar.classList.remove('py-4', 'transparent-nav');
+                    } else {
+                        navbar.classList.remove('glass-nav', 'py-2');
+                        navbar.classList.add('py-4', 'transparent-nav');
+                    }
+                };
+            } else {
+                // Other pages: Always solid/glass
+                navbar.classList.remove('transparent-nav', 'py-4');
+                navbar.classList.add('glass-nav', 'py-2');
+                window.onscroll = null;
+            }
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Government Agency Field Toggle
+        function toggleAgency(show) {
+            const agencyContainer = document.getElementById('agency-container');
+            if (show) {
+                agencyContainer.classList.remove('hidden');
+            } else {
+                agencyContainer.classList.add('hidden');
+            }
+        }
+
+        // Reveal Animation on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        
+        // Initialize Home Page Logic
+        navigateTo('home');
+    </script>
+</body>
+</html>
